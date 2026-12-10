@@ -1,0 +1,108 @@
+{
+  "cohort_csv": "../../data/test_cohort.csv",
+  "reference_json": "../../data/reference.json",
+  "expected_documents": 300,
+  "expected_strata": {
+    "Short": 75,
+    "Medium": 75,
+    "Long": 75,
+    "Very-Long": 75
+  },
+  "bootstrap_replicates": 10000,
+  "permutation_replicates": 100000,
+  "bootstrap_seed": 20260829,
+  "conditions": [
+    {
+      "name": "CLEVER exact",
+      "kind": "exact",
+      "input": "../../data/full_phase3.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "Control 1 exact",
+      "kind": "exact",
+      "input": "../../data/control1_phase3.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "Control 2 exact",
+      "kind": "exact",
+      "input": "../../data/control2_phase3.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "Control 3 exact",
+      "kind": "exact",
+      "input": "../../data/control3_phase3.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "Direct baseline exact",
+      "kind": "exact",
+      "input": "../../data/direct_phase3.json",
+      "validation_audit": "../../data/direct_validation_audit.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "CLEVER category",
+      "kind": "category",
+      "input": "../../data/full_phase3.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "Control 1 category",
+      "kind": "category",
+      "input": "../../data/control1_phase3.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "Control 2 category",
+      "kind": "category",
+      "input": "../../data/control2_phase3.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "Control 3 category",
+      "kind": "category",
+      "input": "../../data/control3_phase3.json",
+      "missing_predictions": "empty"
+    },
+    {
+      "name": "Direct baseline category",
+      "kind": "category",
+      "input": "../../data/direct_phase3.json",
+      "validation_audit": "../../data/direct_validation_audit.json",
+      "missing_predictions": "empty"
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "CLEVER vs Control 1",
+      "a": "CLEVER exact",
+      "b": "Control 1 exact",
+      "family": "ablation_and_direct_exact",
+      "seed": 20300830
+    },
+    {
+      "name": "CLEVER vs Control 2",
+      "a": "CLEVER exact",
+      "b": "Control 2 exact",
+      "family": "ablation_and_direct_exact",
+      "seed": 20300831
+    },
+    {
+      "name": "CLEVER vs Control 3",
+      "a": "CLEVER exact",
+      "b": "Control 3 exact",
+      "family": "ablation_and_direct_exact",
+      "seed": 20300832
+    },
+    {
+      "name": "CLEVER vs Direct baseline",
+      "a": "CLEVER exact",
+      "b": "Direct baseline exact",
+      "family": "ablation_and_direct_exact",
+      "seed": 20300833
+    }
+  ]
+}

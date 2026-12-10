@@ -1,0 +1,5 @@
+document_id,tp,fp,fn
+synthetic_01,3,0,1
+synthetic_02,2,1,0
+synthetic_03,5,1,1
+synthetic_04,2,0,0

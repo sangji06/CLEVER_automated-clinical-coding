@@ -1,8 +1,10 @@
-﻿"""Statistical comparison for CLEVER ablation/control experiments.
+"""Legacy paired t-test sensitivity analysis for CLEVER controls.
 
-This script preserves the analysis used for the manuscript ablation table:
+This is not the primary inferential analysis in the current manuscript:
 per-document Exact Match F1 is computed from Phase 3 evaluation workbooks, and
 CLEVER is compared against each control with a paired t-test.
+Use scripts/analysis/evaluate_manuscript_statistics.py for paired randomization
+tests of micro-F1 differences with Holm correction and bootstrap intervals.
 """
 
 from __future__ import annotations
@@ -88,7 +90,7 @@ def compare_control(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Run paired statistical tests for CLEVER ablation/control results."
+        description="Run the legacy paired t-test sensitivity analysis (not the primary manuscript tests)."
     )
     parser.add_argument("--clever-eval", required=True, help="CLEVER Phase 3 evaluation XLSX.")
     parser.add_argument("--control1-eval", required=True, help="Control 1 Phase 3 evaluation XLSX.")

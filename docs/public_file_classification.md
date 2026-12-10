@@ -1,8 +1,9 @@
-﻿# Public File Classification
+# Public File Classification
 
 | Category | Public Status | Repository Handling |
 |---|---:|---|
 | Phase 1/2/3 source code | Public after sanitization | Included under `src/clever/` and `scripts/` |
+| Statistical analysis source | Public | Include kernels, CLI, and synthetic configurations; exclude patient-level inputs and generated study outputs |
 | Synthetic examples | Public | Included under `examples/` |
 | Code correction rules | Public | Included under `rules/` |
 | Annotation tool source code | Public after sanitization | Included under `tools/annotation_app/`; exclude clinical notes and generated annotation outputs |

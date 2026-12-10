@@ -1,8 +1,8 @@
-"""Run matched full and formal-guideline-ablation Phase 1 conditions.
+"""Run matched full and guideline-related-content ablation Phase 1 conditions.
 
 The full condition uses the governed experimental prompt and few-shot package.
-Control 1 uses the same source cases with only formal-guideline instructions
-and associated demonstration content removed. Patient-derived examples are
+Control 1 removes the specified guideline-related operations and revises the
+associated demonstrations; Module 1.2 instructions remain unchanged. Patient-derived examples are
 supplied only from authorized local files and are never imported into the
 public package.
 """
@@ -102,7 +102,7 @@ def load_original_prompts(path: Path) -> dict[str, str]:
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "Run matched Phase 1 conditions for the formal-guideline ablation. "
+            "Run matched Phase 1 conditions for the guideline-related-content ablation. "
             "Use --condition both for the paired experiment."
         )
     )

@@ -31,7 +31,7 @@ tests/                      Lightweight tests
 
 ## Basic Usage
 
-Run Phase 1 on local text records:
+Run the public Phase 1 demonstration on local text records:
 
 ```bash
 python scripts/run_phase1_guided_extractor.py \
@@ -39,6 +39,18 @@ python scripts/run_phase1_guided_extractor.py \
   --output outputs/phase1_output.json \
   --model-id qwen.qwen3-32b-v1:0
 ```
+
+This entry point uses synthetic few-shot examples and English field labels;
+it is not the exact prompt package used for the reported experiments. For the
+matched experimental full/Control 1 interface, see
+[`scripts/ablation/README.md`](scripts/ablation/README.md). Exact regeneration
+requires the institutionally governed prompts, examples, and input records.
+
+For manuscript evaluations, supply only the independent 300-note test cohort
+(75 notes in each of four length groups). The legacy evaluation commands below
+do not select this cohort automatically; their ground-truth and prediction
+files must cover the same test documents. The primary statistical analysis
+uses an explicit cohort CSV and validates document coverage.
 
 Build a FAISS index from a local curated KCD CSV:
 
@@ -129,9 +141,10 @@ Ablation scripts are tracked separately under `scripts/ablation/` and use
 local/private inputs and locally built FAISS indexes. The manuscript controls
 are:
 
-- Control 1: formal coding-guideline instructions removed from Phase 1 while
-  retaining document navigation, extraction engineering, terminology
-  refinement, curated KCD retrieval, and Phase 3 correction.
+- Control 1: guideline-related content removed from Phase 1 while retaining
+  field navigation and Module 1.2 refinement instructions, curated KCD
+  retrieval, and Phase 3 correction. The removed operations and changes to
+  few-shot demonstrations are specified in the ablation README.
 - Control 2: guided Phase 1 + original KCD retrieval.
 - Control 3: the Control 1 Phase 1 condition + original KCD retrieval.
 
@@ -147,6 +160,19 @@ python scripts/baselines/run_direct_llm_kcd.py \
 
 See `scripts/ablation/README.md` for command examples.
 See `scripts/baselines/README.md` for the direct baseline protocol and outputs.
+
+## Evaluation and Statistical Analysis
+
+The primary analysis uses document-level bootstrap confidence intervals and
+paired randomization tests of micro-F1 differences, with Holm correction within
+each predefined comparison family. See
+[`docs/statistical_analysis.md`](docs/statistical_analysis.md) for the executable
+analysis, input schemas, seeds, and synthetic example. The older paired t-test
+utility is a separate sensitivity analysis.
+
+Exact-code evaluation uses unique code sets. Category matching retains the
+number of code entries within each three-character category and matches those
+entries one-to-one; it does not collapse each category to one occurrence.
 
 The repository contains synthetic examples for smoke testing and format
 validation only. Patient-derived few-shot examples used during the study are

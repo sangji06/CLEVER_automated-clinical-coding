@@ -1,8 +1,7 @@
-"""Prompt construction for Control 1: formal-guideline ablation.
+"""Prompt construction for Control 1: guideline-related-content ablation.
 
 These prompts are a minimal-deletion copy of the standard Phase 1 prompts.
-Only rules classified for removal in the formal-guideline ablation have been
-deleted. The four-step structure, study-specific rules, navigation, output
+Only the specified guideline-related operations have been ablated. The four-step structure, study-specific rules, navigation, output
 format, and normalization instructions are otherwise preserved.
 
 The executable runner calls :func:`build_control1_prompts` with the original
@@ -113,7 +112,7 @@ def _sub_once(
 
 
 def build_control1_prompts(full_prompts: dict[str, str]) -> dict[str, str]:
-    """Delete formal-guideline content from the actual experiment prompts.
+    """Ablate guideline-related content in the actual experiment prompts.
 
     The transformation starts from the supplied original strings so retained
     field names, examples, emphasis, spelling, and formatting stay identical.
@@ -159,7 +158,7 @@ def build_control1_prompts(full_prompts: dict[str, str]) -> dict[str, str]:
         flags=re.DOTALL,
     )
 
-    # Step 2 is entirely the guideline-based specificity operation. Keep its
+    # Step 2 implements the guideline-related supportive extraction operation. Keep its
     # pipeline slot and JSON interface, but neutralize its behavior as an exact
     # pass-through. The matched runner implements this copy deterministically
     # rather than asking the LLM to reproduce the list.
@@ -226,7 +225,7 @@ Your output MUST be ONLY the same JSON list, with no prose or markdown fences.""
     ]
     if retained_formal:
         raise ValueError(
-            "Control 1 still contains ablated formal-guideline content: "
+            "Control 1 still contains ablated guideline-related content: "
             + ", ".join(retained_formal)
         )
 
